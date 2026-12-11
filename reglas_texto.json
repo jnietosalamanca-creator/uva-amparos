@@ -2,14 +2,14 @@
   "_nota": "Reglas del paso 2. Expresiones regulares de Python (sin distinguir mayúsculas salvo donde se dice). Se aplican al texto ya limpio y con espacios normalizados.",
 
   "limpieza": {
-    "_nota": "Formato de las versiones públicas del PJF, no materia. 'sellos' se quitan (distinguen mayúsculas); el texto se corta desde el primer 'cortar_desde'.",
+    "_nota": "Formato de las versiones públicas del PJF, no materia. 'sellos' se quitan y el texto se corta desde el primer 'cortar_desde'; ambos distinguen mayúsculas salvo que el patrón empiece con (?i). El bloque de firmas se reconoce por su encabezado en mayúsculas: la frase 'evidencia criptográfica' también aparece dentro de autos.",
     "sellos": [
       "(?m)^[A-ZÁÉÍÓÚÜÑ .]+\\n[0-9a-f.]{40,}\\n\\d\\d/\\d\\d/\\d\\d \\d\\d:\\d\\d:\\d\\d\\nPJF - Versión Pública\\n(?:\\d+\\n)?",
       "(?m)^PJF - Versión Pública\\n(?:\\d+\\n)?"
     ],
     "cortar_desde": [
-      "EVIDENCIA CRIPTOGR[ÁA]FICA",
-      "hago constar y certifico que en esta versi[oó]n p[uú]blica"
+      "EVIDENCIA CRIPTOGR[ÁA]FICA - TRANSACCI[ÓO]N",
+      "(?i)hago constar y certifico que en esta versi[oó]n p[uú]blica"
     ]
   },
 
@@ -28,8 +28,9 @@
     "inicio": 1500,
     "resolutivos": "R\\s?E\\s?S\\s?U\\s?E\\s?L\\s?V\\s?E",
     "resolutivos_max": 3500,
-    "_nota_sin_resuelve": "Si no hay 'RESUELVE' (autos), los resolutivos son los últimos 'final_sin_resuelve' caracteres del texto limpio.",
+    "_nota_sin_resuelve": "Si no hay 'RESUELVE' (autos), los resolutivos empiezan en la oración de la última 'decision_auto'; si no hay ninguna, son los últimos 'final_sin_resuelve' caracteres del texto limpio.",
     "final_sin_resuelve": 2500,
+    "decision_auto": "se desecha|desecha de plano|se sobresee|sobres[ée]ase|declina (?:su|la) competencia|carece de competencia|no (?:es|resulta) (?:legalmente )?competente|se declara (?:legalmente )?incompetente|(?:se considera|est[áa]) (?:legalmente )?impedido|se tiene por no presentad[ao]|se tiene (?:a la parte quejosa |al quejoso )?por desistid|se acumula",
     "ventana": 700,
     "_nota_titulos": "Si la frase encontrada es un título (oración de menos de 'titulo_max' caracteres, p. ej. 'Precisión de los actos reclamados.'), se toma también el texto que le sigue hasta el siguiente considerando ('fin_seccion', distingue mayúsculas), con tope de 'tras_titulo' caracteres cerrando en fin de oración.",
     "titulo_max": 120,
@@ -48,7 +49,17 @@
       "sobrese(?:e|imiento)",
       "desech",
       "art[ií]culos? 6[123]\\b",
-      "procedencia del juicio"
+      "procedencia del juicio",
+      "incompeten",
+      "carece de competencia",
+      "declina (?:su|la) competencia",
+      "no (?:es|resulta) (?:legalmente )?competente",
+      "impedi(?:do|mento)",
+      "acumula(?:ci[oó]n|r)",
+      "no presentad[ao]",
+      "efectos? de la (?:concesi[oó]n|protecci[oó]n)",
+      "para (?:el|los) efectos? (?:de que|precisad|se[ñn]alad|indicad|expuest)",
+      "para el efecto de"
     ],
     "frases": [
       "(?:el|los) actos? reclamados? (?:consiste|se hace consistir|lo constituye|son|es)",

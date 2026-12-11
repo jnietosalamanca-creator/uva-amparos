@@ -24,11 +24,12 @@ RAIZ = Path(__file__).resolve().parent
 REGLAS = json.loads((RAIZ / "reglas_texto.json").read_text(encoding="utf-8"))
 LIMPIEZA, MACHOTES, RECORTE = REGLAS["limpieza"], REGLAS["machotes"], REGLAS["recorte"]
 SELLOS = [re.compile(p) for p in LIMPIEZA["sellos"]]
-CORTAR = [re.compile(p, re.I) for p in LIMPIEZA["cortar_desde"]]
+CORTAR = [re.compile(p) for p in LIMPIEZA["cortar_desde"]]  # distingue mayúsculas salvo (?i) en el patrón
 REGLAS_MACHOTE = [(r["codigo"], re.compile(r["patron"], re.I)) for r in MACHOTES["reglas"]]
 EXCLUIR = re.compile(MACHOTES["excluir_si_el_pasaje_dice"], re.I)
 RESUELVE = re.compile(RECORTE["resolutivos"])  # distingue mayúsculas: el rubro va en mayúsculas
 FIN_SECCION = re.compile(RECORTE["fin_seccion"])  # distingue mayúsculas
+DECISION_AUTO = re.compile(RECORTE["decision_auto"], re.I)
 PRIORITARIAS = re.compile("|".join(f"(?:{p})" for p in RECORTE["frases_prioritarias"]), re.I)
 FRASES = re.compile("|".join(f"(?:{p})" for p in RECORTE["frases_prioritarias"] + RECORTE["frases"]), re.I)
 SEPARADOR = " […] "
@@ -90,9 +91,15 @@ def recorte(t):
     maximo = RECORTE["maximo"]
     if len(t) <= maximo:
         return t
-    # Resolutivos: desde el último RESUELVE; si no hay (autos), el final del texto
+    # Resolutivos: desde el último RESUELVE; en autos, desde la oración de la última decisión; si no, el final
     ultimos = list(RESUELVE.finditer(t))
-    ini_res = ultimos[-1].start() if ultimos else max(0, len(t) - RECORTE["final_sin_resuelve"])
+    decisiones = [] if ultimos else list(DECISION_AUTO.finditer(t))
+    if ultimos:
+        ini_res = ultimos[-1].start()
+    elif decisiones:
+        ini_res = oracion(t, decisiones[-1].start(), decisiones[-1].end(), RECORTE["ventana"])[0]
+    else:
+        ini_res = max(0, len(t) - RECORTE["final_sin_resuelve"])
     resolutivos = t[ini_res:ini_res + RECORTE["resolutivos_max"]]
     # Inicio
     fin_ini = min(RECORTE["inicio"], ini_res)
