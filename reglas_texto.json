@@ -31,12 +31,14 @@
     "_nota_sin_resuelve": "Si no hay 'RESUELVE' (autos), los resolutivos son los últimos 'final_sin_resuelve' caracteres del texto limpio.",
     "final_sin_resuelve": 2500,
     "ventana": 700,
-    "_nota_frases": "Frases donde se precisa el acto reclamado o se estudia la procedencia; se toma la oración completa (o una ventana alrededor si es muy larga).",
-    "frases": [
+    "_nota_titulos": "Si la frase encontrada es un título (oración de menos de 'titulo_max' caracteres, p. ej. 'Precisión de los actos reclamados.'), se toma también el texto que le sigue hasta el siguiente considerando ('fin_seccion', distingue mayúsculas), con tope de 'tras_titulo' caracteres cerrando en fin de oración.",
+    "titulo_max": 120,
+    "tras_titulo": 3000,
+    "fin_seccion": "\\b(?:PRIMERO|SEGUNDO|TERCERO|CUARTO|QUINTO|SEXTO|S[ÉE]PTIMO|OCTAVO|NOVENO|D[ÉE]CIMO[A-ZÁÉÍÓÚ ]*)\\. ",
+    "_nota_frases": "Frases donde se precisa el acto reclamado o se estudia la procedencia; se toma la oración completa (o una ventana alrededor si es muy larga). Si no cabe todo, entran primero los tramos con 'frases_prioritarias' (precisión del acto y procedencia) y después los demás; en el recorte van en el orden del documento.",
+    "frases_prioritarias": [
       "precisi[oó]n de(?:l| los)? actos? reclamados?",
       "fijaci[oó]n de(?:l| los)? actos? reclamados?",
-      "(?:el|los) actos? reclamados? (?:consiste|se hace consistir|lo constituye|son|es)",
-      "reclama(?:n)? (?:de|a) (?:la|las|el|los) autoridad",
       "certeza de(?:l| los)? actos?",
       "existencia de(?:l| los)? actos?",
       "inexistencia de(?:l| los)? actos?",
@@ -46,7 +48,11 @@
       "sobrese(?:e|imiento)",
       "desech",
       "art[ií]culos? 6[123]\\b",
-      "procedencia del juicio",
+      "procedencia del juicio"
+    ],
+    "frases": [
+      "(?:el|los) actos? reclamados? (?:consiste|se hace consistir|lo constituye|son|es)",
+      "reclama(?:n)? (?:de|a) (?:la|las|el|los) autoridad",
       "estudio de fondo",
       "conceptos? de violaci[oó]n"
     ]

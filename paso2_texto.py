@@ -28,7 +28,9 @@ CORTAR = [re.compile(p, re.I) for p in LIMPIEZA["cortar_desde"]]
 REGLAS_MACHOTE = [(r["codigo"], re.compile(r["patron"], re.I)) for r in MACHOTES["reglas"]]
 EXCLUIR = re.compile(MACHOTES["excluir_si_el_pasaje_dice"], re.I)
 RESUELVE = re.compile(RECORTE["resolutivos"])  # distingue mayúsculas: el rubro va en mayúsculas
-FRASES = re.compile("|".join(f"(?:{p})" for p in RECORTE["frases"]), re.I)
+FIN_SECCION = re.compile(RECORTE["fin_seccion"])  # distingue mayúsculas
+PRIORITARIAS = re.compile("|".join(f"(?:{p})" for p in RECORTE["frases_prioritarias"]), re.I)
+FRASES = re.compile("|".join(f"(?:{p})" for p in RECORTE["frases_prioritarias"] + RECORTE["frases"]), re.I)
 SEPARADOR = " […] "
 
 
@@ -95,24 +97,35 @@ def recorte(t):
     # Inicio
     fin_ini = min(RECORTE["inicio"], ini_res)
     inicio = t[:fin_ini]
-    # Frases del acto o de la procedencia, en orden del documento, sin encimarse
+    # Frases del acto o de la procedencia, sin encimarse; cada tramo recuerda si es prioritario
     presupuesto = maximo - len(inicio) - len(resolutivos) - 2 * len(SEPARADOR)
     tramos = []
     for m in FRASES.finditer(t, fin_ini, ini_res):
         a, b = oracion(t, m.start(), m.end(), RECORTE["ventana"])
+        if b - a < RECORTE["titulo_max"]:  # es un título: lo que importa viene después, hasta el siguiente considerando
+            tope = b + RECORTE["tras_titulo"]
+            sig = FIN_SECCION.search(t, b, tope)
+            if sig:
+                b = sig.start()
+            else:
+                fin = t.find(". ", tope - 300, tope)
+                b = tope if fin < 0 else fin + 1
         a, b = max(a, fin_ini), min(b, ini_res)
+        prioritario = bool(PRIORITARIAS.match(t, m.start()))
         if tramos and a <= tramos[-1][1]:
             tramos[-1][1] = max(tramos[-1][1], b)
+            tramos[-1][2] = tramos[-1][2] or prioritario
         else:
-            tramos.append([a, b])
-    medio = []
-    for a, b in tramos:
-        pedazo = t[a:b]
-        costo = len(pedazo) + len(SEPARADOR)
-        if costo > presupuesto:
-            break
-        medio.append(pedazo)
-        presupuesto -= costo
+            tramos.append([a, b, prioritario])
+    # Si no cabe todo: primero los prioritarios (precisión del acto y procedencia), luego los demás; un tramo que no cabe se salta
+    elegidos = []
+    for prioridad in (True, False):
+        for a, b, proc in tramos:
+            costo = b - a + len(SEPARADOR)
+            if proc == prioridad and costo <= presupuesto:
+                elegidos.append((a, b))
+                presupuesto -= costo
+    medio = [t[a:b] for a, b in sorted(elegidos)]  # en el orden del documento
     partes = [inicio] + medio + [resolutivos]
     return SEPARADOR.join(p for p in partes if p)
 
