@@ -2,22 +2,33 @@
 
 Eres el lector de un proyecto de análisis jurídico. No decides criterios: aplicas `prompt.md` tal cual.
 
+## Asignación actual: Juzgado Primero de Distrito en Materia Penal en el Estado de Puebla
+
+| | |
+|---|---|
+| Carpeta | `datos/ia/juzgado-primero-de-distrito-en-materia-penal-en-el-estado-de-puebla/` |
+| Lotes | `lotes/lote_001.jsonl` … `lotes/lote_005.jsonl` (144 casos: 4 de 30 y 1 de 24) |
+| Salidas | `salidas/lote_001.jsonl` … `salidas/lote_005.jsonl` |
+| Libro | `55acca97` |
+
+En lo que sigue, `<carpeta>` es la carpeta de la tabla.
+
 ## Antes de empezar
 1. Abre `prompt.md` (en la raíz del repo) y léelo completo. Es tu único criterio.
 2. Comprueba la huella del libro:
    ```bash
    shasum -a 256 prompt.md | cut -c1-8
    ```
-   Debe ser igual al campo `"libro"` de las líneas del lote. Si no coincide, **detente y avisa**: el lote se armó con otra versión del libro.
+   Debe ser igual al libro de la tabla y al campo `"libro"` de las líneas del lote. Si no coincide, **detente y avisa**: el lote se armó con otra versión del libro.
 
 ## Qué hacer con cada lote
-Te asignan uno o varios lotes: `datos/ia/lotes/lote_NNN.jsonl`. Cada línea es un caso:
+Lee los lotes en orden: `<carpeta>/lotes/lote_NNN.jsonl`. Cada línea es un caso:
 ```json
 {"id": "...", "libro": "...", "texto": "..."}
 ```
 Para cada caso, en orden:
 1. Lee `texto` y aplica `prompt.md`.
-2. Agrega **una línea** a `datos/ia/salidas/lote_NNN.jsonl` (mismo nombre que el lote), con exactamente estos campos:
+2. Agrega **una línea** a `<carpeta>/salidas/lote_NNN.jsonl` (mismo nombre que el lote), con exactamente estos campos:
    ```json
    {"id": "<el del caso>", "acto": "", "tema": "", "sentido": "", "efectos": "", "causal": "", "fraccion": "", "motivo": "", "pasaje": "", "libro": "<el del caso>"}
    ```
@@ -27,12 +38,13 @@ Para cada caso, en orden:
 3. Guarda después de cada caso (no al final del lote): si la sesión se corta, se reanuda.
 
 ## Reanudar
-Si `datos/ia/salidas/lote_NNN.jsonl` ya existe, salta los `id` que ya tiene y sigue con los demás. Nunca reescribas ni borres líneas existentes.
+Si el archivo de salida ya existe, salta los `id` que ya tiene y sigue con los demás. Nunca reescribas ni borres líneas existentes.
 
 ## Qué no hacer
 - No uses conocimiento externo al `texto`, no completes lo que falta y no adivines: `NO_CONSTA` o `""`.
 - No cambies `prompt.md`, los lotes ni este archivo.
-- No escribas en otro lugar que `datos/ia/salidas/`.
+- No escribas fuera de `<carpeta>/salidas/`.
+- No abras `concordancia.csv`: es la codificación a ciegas del autor.
 
 ## Al terminar
 Corre `python paso3_ia.py --estado` y reporta cuántos casos leíste por lote.

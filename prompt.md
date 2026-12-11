@@ -28,7 +28,7 @@ Uno solo, el del acto principal:
 | `OTRO` | |
 | `NO_CONSTA` | |
 
-- La detención material (policía o MP, con o sin orden) es `ORDEN_APREHENSION`; la resolución del juez de control que califica la detención es `VINCULACION`.
+- La detención material (policía o MP, con o sin orden) es `ORDEN_APREHENSION`; la resolución del juez de control que califica la detención es `VINCULACION`. El auto de formal prisión (sistema anterior) es `VINCULACION`.
 - Si hay varios actos, el tema es el del acto que decide el fondo; si todo se sobresee, el del primero que fija el juzgado.
 
 ### 3. `sentido`
