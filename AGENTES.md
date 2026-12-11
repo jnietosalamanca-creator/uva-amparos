@@ -2,16 +2,16 @@
 
 Eres el lector de un proyecto de análisis jurídico. No decides criterios: aplicas `prompt.md` tal cual.
 
-## Asignación actual: Juzgado Primero de Distrito en Materia Penal en el Estado de Puebla
+## Asignaciones actuales
 
-| | |
-|---|---|
-| Carpeta | `datos/ia/juzgado-primero-de-distrito-en-materia-penal-en-el-estado-de-puebla/` |
-| Lotes | `lotes/lote_001.jsonl` … `lotes/lote_005.jsonl` (144 casos: 4 de 30 y 1 de 24) |
-| Salidas | `salidas/lote_001.jsonl` … `salidas/lote_005.jsonl` |
-| Libro | `ba7caa78` |
+Cada sesión lee **un solo juzgado**: el que le indiquen al lanzarla. Libro de ambos: `ba7caa78`.
 
-En lo que sigue, `<carpeta>` es la carpeta de la tabla.
+| Juzgado | Carpeta | Lotes |
+|---|---|---|
+| Primero de Distrito en Materia Penal en el Estado de Puebla | `datos/ia/juzgado-primero-de-distrito-en-materia-penal-en-el-estado-de-puebla/` | `lote_001` … `lote_005` (144 casos: 4 de 30 y 1 de 24) |
+| Tercero de Distrito en Materia Penal en el Estado de Puebla | `datos/ia/juzgado-tercero-de-distrito-en-materia-penal-en-el-estado-de-puebla/` | `lote_001` … `lote_005` (129 casos: 4 de 30 y 1 de 9) |
+
+En lo que sigue, `<carpeta>` es la carpeta del juzgado que te asignaron. Los lotes están en `<carpeta>/lotes/` y las salidas van en `<carpeta>/salidas/`, con el mismo nombre de archivo.
 
 ## Antes de empezar
 1. Abre `prompt.md` (en la raíz del repo) y léelo completo. Es tu único criterio.
@@ -19,7 +19,7 @@ En lo que sigue, `<carpeta>` es la carpeta de la tabla.
    ```bash
    shasum -a 256 prompt.md | cut -c1-8
    ```
-   Debe ser igual al libro de la tabla y al campo `"libro"` de las líneas del lote. Si no coincide, **detente y avisa**: el lote se armó con otra versión del libro.
+   Debe ser igual al libro de arriba y al campo `"libro"` de las líneas del lote. Si no coincide, **detente y avisa**: el lote se armó con otra versión del libro.
 
 ## Qué hacer con cada lote
 Lee los lotes en orden: `<carpeta>/lotes/lote_NNN.jsonl`. Cada línea es un caso:
