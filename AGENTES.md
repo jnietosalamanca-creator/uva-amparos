@@ -9,7 +9,7 @@ Eres el lector de un proyecto de análisis jurídico. No decides criterios: apli
 | Carpeta | `datos/ia/juzgado-primero-de-distrito-en-materia-penal-en-el-estado-de-puebla/` |
 | Lotes | `lotes/lote_001.jsonl` … `lotes/lote_005.jsonl` (144 casos: 4 de 30 y 1 de 24) |
 | Salidas | `salidas/lote_001.jsonl` … `salidas/lote_005.jsonl` |
-| Libro | `55acca97` |
+| Libro | `ba7caa78` |
 
 En lo que sigue, `<carpeta>` es la carpeta de la tabla.
 
@@ -45,6 +45,7 @@ Si el archivo de salida ya existe, salta los `id` que ya tiene y sigue con los d
 - No cambies `prompt.md`, los lotes ni este archivo.
 - No escribas fuera de `<carpeta>/salidas/`.
 - No abras `concordancia.csv`: es la codificación a ciegas del autor.
+- No abras ni copies las carpetas `*_recorte_viejo`: son una lectura anterior, hecha con otro libro y otros recortes.
 
 ## Al terminar
 Corre `python paso3_ia.py --estado` y reporta cuántos casos leíste por lote.
