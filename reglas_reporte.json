@@ -1,0 +1,81 @@
+{
+  "_nota": "Reglas y etiquetas que se aplican a las salidas ya leídas, al contar y al mostrar. No cambian la lectura ni el libro. Para otra materia se cambian aquí.",
+  "marca": "UVA",
+  "marca_larga": "Unidad de Verificación de Amparos",
+  "subtitulo": "Amparo indirecto penal · Juzgados de Distrito en Puebla · resoluciones desde el 22-02-2023",
+
+  "buscador": {
+    "_nota": "Amparo buscador: orden de aprehensión sobreseída por inexistencia (la autoridad negó el acto). Es ruido: se cuenta aparte y no entra en los porcentajes del juzgado, salvo que se active el interruptor.",
+    "tema": "ORDEN_APREHENSION",
+    "causal": "INEXISTENCIA",
+    "en_porcentajes": false
+  },
+
+  "_nota_grupos": "Cómo se agrupan los sentidos en la barra. 'fuera' no entra en los porcentajes.",
+  "grupos": {
+    "concede": ["concede"],
+    "niega": ["niega"],
+    "no_fondo": ["sobresee", "desecha", "no_presentada"],
+    "mixto": ["mixto"],
+    "fuera": ["otro", "no_consta"]
+  },
+
+  "etiquetas_grupo": {
+    "concede": "Concede",
+    "niega": "Niega",
+    "no_fondo": "No llega al fondo",
+    "mixto": "Mixto"
+  },
+
+  "etiquetas_sentido": {
+    "concede": "Concede el amparo",
+    "niega": "Niega el amparo",
+    "sobresee": "Sobresee",
+    "desecha": "Desecha la demanda",
+    "no_presentada": "Demanda no presentada",
+    "mixto": "Mixto",
+    "otro": "Otro (competencia, impedimento, acumulación)",
+    "no_consta": "No consta"
+  },
+
+  "etiquetas_tema": {
+    "ORDEN_APREHENSION": "Orden de aprehensión o detención",
+    "ORDEN_PRESENTACION": "Orden de presentación o comparecencia",
+    "MEDIDA_CAUTELAR": "Medida cautelar (prisión preventiva y otras)",
+    "VINCULACION": "Vinculación a proceso o formal prisión",
+    "INVESTIGACION_MP": "Actuación del Ministerio Público",
+    "DILACION_JUDICIAL": "Dilación u omisión del juez",
+    "RESOLUCION_JUDICIAL": "Otra resolución judicial",
+    "EJECUCION_PENITENCIARIO": "Ejecución de pena y prisión",
+    "BIENES": "Bienes (aseguramiento, devolución)",
+    "OTRO": "Otro acto",
+    "NO_CONSTA": "Acto no consta"
+  },
+
+  "etiquetas_causal": {
+    "INEXISTENCIA": "La autoridad negó el acto (inexistencia)",
+    "EDICTOS": "No se acreditó entregar los edictos",
+    "DESISTIMIENTO": "Desistimiento",
+    "CESACION": "Cesaron los efectos del acto",
+    "CAMBIO_SITUACION": "Cambio de situación jurídica",
+    "DEFINITIVIDAD": "Faltó agotar un recurso (definitividad)",
+    "SIN_AFECTACION": "No afecta un derecho sustantivo",
+    "NO_AUTORIDAD": "Quien emitió el acto no es autoridad",
+    "INTERES": "Falta de interés jurídico o legítimo",
+    "EXTEMPORANEA": "Demanda fuera de plazo",
+    "LITISPENDENCIA": "Hay otro amparo pendiente",
+    "COSA_JUZGADA": "Ya hubo otro amparo resuelto",
+    "OTRA": "Otra causal",
+    "NO_CONSTA": "Causal no consta",
+    "NO_PRESENTADA": "La demanda se tuvo por no presentada"
+  },
+  "articulo_no_presentada": "arts. 114 y 15",
+
+  "etiquetas_efectos": {
+    "para_efectos": "Para efectos: ordena actuar o dictar un acto nuevo",
+    "liso_llano": "Liso y llano: deja sin efecto el acto",
+    "NO_CONSTA": "Efectos no constan"
+  },
+
+  "nivel_confianza": 0.90
+}
