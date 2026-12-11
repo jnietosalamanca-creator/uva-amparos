@@ -2,31 +2,40 @@
   "_nota": "Reglas y etiquetas que se aplican a las salidas ya leídas, al contar y al mostrar. No cambian la lectura ni el libro. Para otra materia se cambian aquí.",
   "marca": "UVA",
   "marca_larga": "Unidad de Verificación de Amparos",
-  "subtitulo": "Amparo indirecto penal · Juzgados de Distrito en Puebla · resoluciones desde el 22-02-2023",
-
   "buscador": {
     "_nota": "Amparo buscador: orden de aprehensión sobreseída por inexistencia (la autoridad negó el acto). Es ruido: se cuenta aparte y no entra en los porcentajes del juzgado, salvo que se active el interruptor.",
     "tema": "ORDEN_APREHENSION",
     "causal": "INEXISTENCIA",
-    "en_porcentajes": false
+    "en_porcentajes": false,
+    "descripcion": "Orden de aprehensión + inexistencia del acto: se promueven para saber si hay orden, no para discutirla."
   },
-
   "_nota_grupos": "Cómo se agrupan los sentidos en la barra. 'fuera' no entra en los porcentajes.",
   "grupos": {
-    "concede": ["concede"],
-    "niega": ["niega"],
-    "no_fondo": ["sobresee", "desecha", "no_presentada"],
-    "mixto": ["mixto"],
-    "fuera": ["otro", "no_consta"]
+    "concede": [
+      "concede"
+    ],
+    "niega": [
+      "niega"
+    ],
+    "no_fondo": [
+      "sobresee",
+      "desecha",
+      "no_presentada"
+    ],
+    "mixto": [
+      "mixto"
+    ],
+    "fuera": [
+      "otro",
+      "no_consta"
+    ]
   },
-
   "etiquetas_grupo": {
     "concede": "Concede",
     "niega": "Niega",
     "no_fondo": "No llega al fondo",
     "mixto": "Mixto"
   },
-
   "etiquetas_sentido": {
     "concede": "Concede el amparo",
     "niega": "Niega el amparo",
@@ -37,7 +46,6 @@
     "otro": "Otro (competencia, impedimento, acumulación)",
     "no_consta": "No consta"
   },
-
   "etiquetas_tema": {
     "ORDEN_APREHENSION": "Orden de aprehensión o detención",
     "ORDEN_PRESENTACION": "Orden de presentación o comparecencia",
@@ -51,7 +59,6 @@
     "OTRO": "Otro acto",
     "NO_CONSTA": "Acto no consta"
   },
-
   "etiquetas_causal": {
     "INEXISTENCIA": "La autoridad negó el acto (inexistencia)",
     "EDICTOS": "No se acreditó entregar los edictos",
@@ -70,12 +77,46 @@
     "NO_PRESENTADA": "La demanda se tuvo por no presentada"
   },
   "articulo_no_presentada": "arts. 114 y 15",
-
   "etiquetas_efectos": {
     "para_efectos": "Para efectos: ordena actuar o dictar un acto nuevo",
     "liso_llano": "Liso y llano: deja sin efecto el acto",
     "NO_CONSTA": "Efectos no constan"
   },
-
-  "nivel_confianza": 0.90
+  "nivel_confianza": 0.9,
+  "insignia": "LAWGIC · beta",
+  "antetitulo": "Juzgados de Distrito en Materia Penal en Puebla",
+  "titulo": [
+    "¿Cómo resuelve cada juzgado ",
+    "y por qué?"
+  ],
+  "entrada": "Elige tu juzgado y el acto que reclamas. Verás cómo se resolvió, por qué razones, y la frase exacta de cada sentencia que lo sostiene.",
+  "materia": "amparo indirecto penal",
+  "desde": "22-02-2023",
+  "aviso": "Beta: juzgados leídos con IA bajo un libro de códigos fijado por el autor. Mientras no se coteje cada cita contra la sentencia completa, aparece como «cita por revisar».",
+  "_nota_periodos": "Cortes de tiempo del boceto del autor. Fechas en aaaa-mm-dd; 'desde' y 'hasta' incluidos.",
+  "periodos": [
+    {
+      "id": "todo",
+      "nombre": "Todo el periodo",
+      "nota": "desde 22-02-2023"
+    },
+    {
+      "id": "antes",
+      "nombre": "Antes de la reforma",
+      "nota": "hasta 12-03-2025",
+      "hasta": "2025-03-12"
+    },
+    {
+      "id": "reforma",
+      "nombre": "Desde la reforma",
+      "nota": "13-03-2025",
+      "desde": "2025-03-13"
+    },
+    {
+      "id": "electos",
+      "nombre": "Jueces electos",
+      "nota": "01-09-2025",
+      "desde": "2025-09-01"
+    }
+  ]
 }

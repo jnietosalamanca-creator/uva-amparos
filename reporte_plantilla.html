@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITULO__</title>
+<style>
+:root{
+  --tinta:#211c2e;--suave:#6a6478;--tenue:#9a94a8;--linea:#ebe7f0;--fondo:#fbfaf8;--papel:#fff;
+  --uva:#7a3fc2;--uva-claro:#f3edfb;--uva-borde:#e2d6f3;
+  --concede:#13796a;--niega:#d29a1c;--nofondo:#c4483a;--mixto:#a98bd8;--otro:#bdb7c9;
+  --verde-claro:#e6f4f0;--verde-borde:#bfe2d8;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tinta);font:16px/1.55 var(--sans);background:linear-gradient(180deg,#f5f1fa 0,var(--fondo) 420px)}
+.envoltura{max-width:980px;margin:0 auto;padding:22px 18px 40px}
+/* Encabezado */
+.marca{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:14px;background:var(--papel);box-shadow:0 2px 10px rgba(122,63,194,.15);display:grid;place-items:center;font-size:26px}
+.marca .nombre{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--uva);line-height:1}
+.marca .larga{font-size:13px;color:var(--suave)}
+.cabecera{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.insignia{font-size:12px;font-weight:700;color:#3d6b2c;background:#e8f3df;border-radius:99px;padding:5px 12px;white-space:nowrap}
+/* Portada */
+.antetitulo{margin:34px 0 6px;font-size:14px;font-weight:600;color:var(--uva)}
+h1{font-family:var(--serif);font-size:clamp(32px,6.4vw,54px);line-height:1.08;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+h1 em{color:var(--uva);font-style:italic}
+.entrada{max-width:680px;color:var(--suave);margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--papel);border:1px solid var(--linea);border-radius:99px;padding:6px 13px;font-size:13px;color:var(--suave)}
+.chip b{color:var(--tinta)}
+.aviso{display:flex;gap:10px;margin-top:16px;background:var(--uva-claro);border:1px solid var(--uva-borde);color:#4b2a7a;border-radius:12px;padding:11px 14px;font-size:13.5px;max-width:760px}
+.aviso .i{flex:none;width:20px;height:20px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font:600 12px/1 var(--serif)}
+/* Tarjetas */
+.tarjeta{background:var(--papel);border:1px solid var(--linea);border-radius:20px;padding:22px;box-shadow:0 1px 3px rgba(33,28,46,.04);margin-top:22px}
+.filtros{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.filtros>div{min-width:0}
+.rotulo{font-size:13px;font-weight:600;color:var(--suave);margin-bottom:8px}
+.segmentos{display:flex;gap:4px;background:#f3f1f6;border-radius:14px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.segmentos::-webkit-scrollbar{display:none}
+.segmentos button{flex:1 0 auto;border:0;background:transparent;font:inherit;font-size:15px;color:var(--suave);padding:8px 14px;border-radius:11px;cursor:pointer;white-space:nowrap;text-align:center}
+.segmentos button small{display:block;font-size:11px;color:var(--tenue)}
+.segmentos button[aria-pressed="true"]{background:var(--papel);color:var(--uva);font-weight:700;box-shadow:0 1px 4px rgba(33,28,46,.12)}
+.segmentos button[aria-pressed="true"] small{color:var(--uva)}
+select{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:0;border-radius:14px;background:#f3f1f6;color:var(--tinta);appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--suave) 50%),linear-gradient(135deg,var(--suave) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.ruido{display:flex;gap:14px;align-items:flex-start;background:var(--verde-claro);border:1px solid var(--verde-borde);border-radius:14px;padding:13px 15px;cursor:pointer}
+.ruido.apagado{background:#f6f5f8;border-color:var(--linea)}
+.interruptor{flex:none;width:46px;height:28px;border-radius:99px;background:var(--concede);position:relative;margin-top:2px;border:0;cursor:pointer}
+.interruptor::after{content:"";position:absolute;top:3px;left:21px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
+.interruptor[aria-checked="false"]{background:#c9c4d3}
+.interruptor[aria-checked="false"]::after{left:3px}
+.ruido b{display:block;color:#0f4f46}
+.ruido.apagado b{color:var(--tinta)}
+.ruido span{font-size:13px;color:var(--suave)}
+/* Resultado */
+.titulo-res{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+h2{font-family:var(--serif);font-size:28px;margin:0;font-weight:700}
+.etq{font-size:12.5px;background:#f3f1f6;color:var(--suave);border-radius:99px;padding:3px 10px}
+.franja{display:flex;gap:12px;align-items:center;margin-top:14px;background:var(--verde-claro);border-radius:12px;padding:10px 14px;font-size:14px;color:#0f5a4f}
+.franja .pild{flex:none;background:#fff;border-radius:99px;padding:3px 10px;font-weight:700;font-size:13px}
+.grandes{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin-top:18px;align-items:end}
+.grandes>div+div{border-left:1px solid var(--linea);padding-left:20px}
+.cifra{font-family:var(--serif);font-weight:700;line-height:.9;font-size:clamp(64px,13vw,104px);color:var(--nofondo)}
+.cifra sup{font-size:.38em;vertical-align:.95em;margin-left:2px}
+.cifra.chica{font-size:clamp(40px,7vw,52px);color:var(--concede)}
+.leyenda-cifra{font-size:16px;margin:6px 0 8px}
+.ic{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--suave)}
+.ic .pista{position:relative;width:110px;height:8px;border-radius:99px;background:#efedf3;flex:none}
+.ic .rango{position:absolute;top:0;bottom:0;border-radius:99px;opacity:.35}
+.ic .marca-ic{position:absolute;top:-3px;width:3px;height:14px;border-radius:2px}
+.n{font-size:13px;color:var(--suave);margin-top:6px}
+.barra{display:flex;height:42px;border-radius:99px;overflow:hidden;margin-top:22px;background:#efedf3}
+.barra div{display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;min-width:0;overflow:hidden;white-space:nowrap}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px}
+.leyenda span{display:inline-flex;align-items:center;gap:6px}
+.leyenda i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.leyenda em{font-style:normal;color:var(--suave)}
+.fuera{font-size:13px;color:var(--suave);margin-top:8px}
+.cautela{font-size:13px;color:#8a4b12;margin-top:6px}
+/* Razones */
+h3{font-family:var(--serif);font-size:24px;margin:30px 0 2px}
+.sub{color:var(--suave);font-size:14px;margin:0 0 14px}
+.pestanas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pestanas button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--linea);background:#f6f5f8;border-radius:99px;padding:7px 14px;font:inherit;font-size:15px;cursor:pointer;color:var(--tinta)}
+.pestanas button i{width:9px;height:9px;border-radius:50%}
+.pestanas button em{font-style:normal;color:var(--suave)}
+.pestanas button[aria-selected="true"]{background:#fdf1ee;border-color:#e8b3a9;color:#a3372a;font-weight:600}
+.pestanas button[aria-selected="true"].concede{background:var(--verde-claro);border-color:var(--verde-borde);color:#0f5a4f}
+.pestanas button[aria-selected="true"].niega{background:#fbf3df;border-color:#ecd59b;color:#7d5a0c}
+.pestanas button[aria-selected="true"].mixto{background:var(--uva-claro);border-color:var(--uva-borde);color:#4b2a7a}
+.razon{border:1px solid var(--linea);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.razon.abierta{border-color:#e8b3a9}
+.razon>button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:14px 16px;cursor:pointer}
+.razon>button:focus-visible{outline:2px solid var(--uva);outline-offset:-2px}
+.razon .nom{font-weight:600;font-size:16px}
+.razon .art{display:inline-block;margin-top:4px;font-size:12px;color:#a3372a;background:#fdf1ee;border-radius:6px;padding:1px 7px}
+.razon .medida{display:flex;align-items:center;gap:14px}
+.razon .mini{width:140px;height:7px;border-radius:99px;background:#efedf3;overflow:hidden}
+.razon .mini div{height:100%;border-radius:99px}
+.razon .por{text-align:right;font-family:var(--serif);font-size:22px;line-height:1}
+.razon .por small{display:block;font-family:var(--sans);font-size:12px;color:var(--suave);margin-top:3px}
+.razon .flecha{color:var(--suave);transition:transform .15s}
+.razon.abierta .flecha{transform:rotate(180deg)}
+.casos{padding:0 12px 12px}
+.caso{background:#faf9fb;border-radius:14px;padding:14px 16px;margin-top:10px}
+.linea-t{position:relative;padding-left:22px;border-left:2px solid var(--nofondo);margin-left:6px}
+.concede-t .linea-t{border-color:var(--concede)}.niega-t .linea-t{border-color:var(--niega)}.mixto-t .linea-t{border-color:var(--mixto)}
+.paso{position:relative;display:grid;grid-template-columns:86px 1fr;gap:10px;padding:4px 0 8px}
+.paso::before{content:"";position:absolute;left:-29px;top:8px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--nofondo)}
+.concede-t .paso::before{border-color:var(--concede)}.niega-t .paso::before{border-color:var(--niega)}.mixto-t .paso::before{border-color:var(--mixto)}
+.paso b{font-size:13px;color:var(--suave);font-weight:500;padding-top:1px}
+.paso .fr{font-size:12px;color:var(--uva);background:var(--uva-claro);border-radius:6px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:16px;color:#3a3446}
+.pie-caso{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:6px;padding-top:10px;border-top:1px solid var(--linea);font-size:13px;color:var(--suave)}
+.sello{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px}
+.sello.ok{background:var(--verde-claro);color:#0f5a4f}
+.sello.rev{background:#fbf3df;color:#7d5a0c}
+.mini-etq{font-size:11.5px;background:#efedf3;border-radius:5px;padding:1px 6px}
+a{color:var(--uva)}
+.vacio{color:var(--suave);font-style:italic}
+.mas{display:block;margin:10px auto 0;border:1px solid var(--linea);background:#fff;border-radius:99px;padding:7px 16px;font:inherit;font-size:14px;cursor:pointer;color:var(--uva)}
+footer{margin-top:28px;font-size:13.5px;color:var(--suave);border-top:1px solid var(--linea);padding-top:16px}
+footer p{margin:6px 0}
+@media(min-width:760px){.filtros{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){
+  .tarjeta{padding:16px;border-radius:16px}
+  .grandes{grid-template-columns:1fr}.grandes>div+div{border-left:0;padding-left:0;border-top:1px solid var(--linea);padding-top:14px}
+  .razon>button{grid-template-columns:1fr auto}.razon .mini{display:none}.razon .flecha{display:none}
+  .paso{grid-template-columns:1fr;gap:0}
+  .franja{align-items:flex-start;flex-direction:column;gap:6px}
+}
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <div class="cabecera">
+    <div class="marca"><div class="logo" aria-hidden="true">🍇</div><div><div class="nombre" id="marca"></div><div class="larga" id="larga"></div></div></div>
+    <div class="insignia" id="insignia"></div>
+  </div>
+
+  <div class="antetitulo" id="antetitulo"></div>
+  <h1 id="titulo"></h1>
+  <p class="entrada" id="entrada"></p>
+  <div class="chips" id="chips"></div>
+  <div class="aviso" id="aviso"><span class="i">i</span><span id="avisoTxt"></span></div>
+
+  <section class="tarjeta filtros" aria-label="Filtros">
+    <div><div class="rotulo" id="rotJ">Juzgado</div><div class="segmentos" id="segJ" role="group" aria-labelledby="rotJ"></div></div>
+    <div><label class="rotulo" for="selT" style="display:block">Tipo de acto</label><select id="selT"></select></div>
+    <div><div class="rotulo" id="rotP">Periodo</div><div class="segmentos" id="segP" role="group" aria-labelledby="rotP"></div></div>
+    <div><div class="rotulo">Ruido en los datos</div>
+      <div class="ruido" id="ruido"><button class="interruptor" id="busc" role="switch" aria-checked="true" aria-label="Quitar amparos buscadores"></button>
+        <div><b>Quitar amparos buscadores</b><span id="buscDesc"></span></div></div>
+    </div>
+  </section>
+
+  <section class="tarjeta" aria-live="polite">
+    <div class="titulo-res"><h2 id="tituloRes"></h2><span class="etq" id="ambito"></span></div>
+    <div class="franja" id="franja"></div>
+    <div class="grandes">
+      <div><div class="cifra" id="cNoFondo"></div><div class="leyenda-cifra">no llega al fondo</div><div class="ic" id="icNoFondo"></div></div>
+      <div><div class="cifra chica" id="cConcede"></div><div class="leyenda-cifra">concede</div><div class="ic" id="icConcede"></div><div class="n" id="n"></div></div>
+    </div>
+    <div class="cautela" id="cautela"></div>
+    <div class="barra" id="barra" role="img"></div>
+    <div class="leyenda" id="leyenda"></div>
+    <div class="fuera" id="fuera"></div>
+
+    <h3>Las razones</h3>
+    <p class="sub">Abre una razón para leer los casos: acto, sentido, motivo y la cita textual de la sentencia.</p>
+    <div class="pestanas" id="pestanas" role="tablist"></div>
+    <div id="razones"></div>
+  </section>
+
+  <footer id="pie"></footer>
+</div>
+<script type="application/json" id="datos">__DATOS__</script>
+<script>
+(function(){
+"use strict";
+var D=JSON.parse(document.getElementById("datos").textContent),R=D.reglas;
+var COLOR={concede:"var(--concede)",niega:"var(--niega)",no_fondo:"var(--nofondo)",mixto:"var(--mixto)"};
+var ORDEN=["concede","niega","no_fondo","mixto"];
+var TABS=[["no_fondo","Por qué no llega al fondo"],["concede","Cuando concede"],["niega","Cuando niega"],["mixto","Mixtos"]];
+var S={j:"todos",t:"todos",p:"todo",quitar:true,tab:"no_fondo",abierta:null};
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function grupo(s){for(var g in R.grupos){if(R.grupos[g].indexOf(s)>=0)return g;}return "fuera";}
+function pct(x){return Math.round(x*100)+" %";}
+function wilson(k,n){if(!n)return[0,0];var z=D.z,p=k/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return[Math.max(0,c-h),Math.min(1,c+h)];}
+function etqTema(t){return R.etiquetas_tema[t]||t;}
+function periodo(){for(var i=0;i<R.periodos.length;i++)if(R.periodos[i].id===S.p)return R.periodos[i];return R.periodos[0];}
+function enPeriodo(c){var p=periodo();return (!p.desde||c.f>=p.desde)&&(!p.hasta||c.f<=p.hasta);}
+function base(c){return (S.j==="todos"||String(c.j)===S.j)&&enPeriodo(c);}
+function seleccion(conBusc){return D.casos.filter(function(c){return base(c)&&(S.t==="todos"||c.t===S.t)&&(conBusc||!c.b);});}
+function contar(casos){var k={concede:0,niega:0,no_fondo:0,mixto:0,fuera:0},por={concede:[],niega:[],no_fondo:[],mixto:[],fuera:[]};
+  casos.forEach(function(c){var g=grupo(c.s);k[g]++;por[g].push(c);});k.n=k.concede+k.niega+k.no_fondo+k.mixto;k.por=por;return k;}
+
+/* Portada (fija) */
+document.getElementById("marca").textContent=R.marca;
+document.getElementById("larga").textContent=R.marca_larga;
+document.getElementById("insignia").textContent=R.insignia;
+document.getElementById("antetitulo").textContent=R.antetitulo;
+var h1=document.getElementById("titulo");h1.appendChild(document.createTextNode(R.titulo[0]));h1.appendChild(el("em",null,R.titulo[1]));
+document.getElementById("entrada").textContent=R.entrada;
+document.getElementById("avisoTxt").textContent=R.aviso;
+document.getElementById("buscDesc").textContent=" "+D.buscador;
+(function(){var chips=document.getElementById("chips");
+  function chip(b,t){var c=el("span","chip");c.appendChild(el("b",null,b));c.appendChild(document.createTextNode(" "+t));chips.appendChild(c);}
+  var nf=D.casos.length.toLocaleString("es-MX");chip(nf,"resoluciones");chip(String(D.juzgados.length),D.juzgados.length===1?"juzgado":"juzgados");
+  var ver=D.casos.filter(function(c){return c.v===true;}).length,con=D.casos.filter(function(c){return c.p;}).length;
+  if(D.validacion)chip(ver+" de "+con+" ("+pct(ver/con)+")","citas verificadas");else chip("cotejo pendiente","de las citas");
+  var d=el("span","chip","desde ");d.appendChild(el("b",null,R.desde));chips.appendChild(d);var m=el("span","chip",R.materia);chips.appendChild(m);})();
+
+/* Controles */
+var segJ=document.getElementById("segJ"),segP=document.getElementById("segP"),selT=document.getElementById("selT"),busc=document.getElementById("busc");
+function boton(cont,valor,texto,nota,clave){var b=el("button");b.type="button";b.dataset.v=valor;b.appendChild(document.createTextNode(texto));if(nota)b.appendChild(el("small",null,nota));
+  b.addEventListener("click",function(){S[clave]=valor;S.abierta=null;pintar();});cont.appendChild(b);}
+boton(segJ,"todos","Todos",null,"j");D.juzgados.forEach(function(j,i){boton(segJ,String(i),j.ord,null,"j");});
+R.periodos.forEach(function(p){boton(segP,p.id,p.nombre,p.nota,"p");});
+selT.addEventListener("change",function(){S.t=selT.value;S.abierta=null;pintar();});
+function alternar(){S.quitar=!S.quitar;pintar();}
+document.getElementById("ruido").addEventListener("click",function(e){if(e.target!==busc)alternar();});
+busc.addEventListener("click",alternar);
+
+function opcionesTema(){
+  var cuenta={},tot=0;D.casos.forEach(function(c){if(base(c)&&(!S.quitar||!c.b)){cuenta[c.t]=(cuenta[c.t]||0)+1;tot++;}});
+  selT.textContent="";selT.appendChild(new Option("Todos los actos ("+tot+")","todos"));
+  Object.keys(R.etiquetas_tema).forEach(function(t){if(cuenta[t]||S.t===t)selT.appendChild(new Option(etqTema(t)+" ("+(cuenta[t]||0)+")",t));});
+  selT.value=S.t;
+}
+
+function barraIC(cont,k,n,color){
+  cont.textContent="";if(!n)return;var w=wilson(k,n),pista=el("span","pista"),r=el("span","rango"),m=el("span","marca-ic");
+  r.style.left=(w[0]*100)+"%";r.style.width=((w[1]-w[0])*100)+"%";r.style.background=color;m.style.left="calc("+(k/n*100)+"% - 1px)";m.style.background=color;
+  pista.appendChild(r);pista.appendChild(m);cont.appendChild(pista);cont.appendChild(el("span",null,"IC "+Math.round(D.nivel*100)+" %: "+pct(w[0])+"–"+pct(w[1])));
+}
+function cifra(id,k,n){var e=document.getElementById(id);e.textContent="";if(!n){e.textContent="—";return;}e.appendChild(document.createTextNode(String(Math.round(k/n*100))));e.appendChild(el("sup",null,"%"));}
+
+function tarjeta(c,g){
+  var d=el("div","caso "+g+"-t"),lt=el("div","linea-t");d.appendChild(lt);
+  function paso(t,nodo){var p=el("div","paso");p.appendChild(el("b",null,t));p.appendChild(nodo);lt.appendChild(p);}
+  paso("Acto",el("div",null,c.a==="NO_CONSTA"?"No consta en el texto":c.a));
+  var s=el("div");var txt=R.etiquetas_sentido[c.s]||c.s;
+  if(c.c&&c.c!=="NO_CONSTA")txt+=" · "+(R.etiquetas_causal[c.c]||c.c);
+  if(c.e&&c.e!=="NO_CONSTA")txt+=" · "+(R.etiquetas_efectos[c.e]||c.e).split(":")[0];
+  s.appendChild(el("strong",null,txt));if(c.fr)s.appendChild(el("span","fr",c.fr));paso("Sentido",s);
+  if(c.m&&c.m!=="NO_CONSTA")paso("Motivo",el("div",null,c.m));
+  if(c.p)paso("Cita",el("blockquote",null,"“"+c.p+"”"));
+  var pie=el("div","pie-caso");pie.appendChild(el("span",null,"Exp. "+(c.x||"s/n")));
+  if(c.f)pie.appendChild(el("span",null,c.f.split("-").reverse().join("-")));
+  if(S.j==="todos")pie.appendChild(el("span",null,D.juzgados[c.j].corto));
+  if(c.b)pie.appendChild(el("span","mini-etq","buscador"));if(c.r==="regla")pie.appendChild(el("span","mini-etq","regla"));
+  pie.appendChild(el("span","sello "+(c.v===true?"ok":"rev"),c.v===true?"✓ cita verificada: literal en la sentencia":"cita por revisar"));
+  if(c.u){var a=el("a",null,"Ver sentencia en el OAJ ↗");a.href=c.u;a.target="_blank";a.rel="noopener noreferrer";pie.appendChild(a);}
+  d.appendChild(pie);return d;
+}
+
+function razonesDe(g,casos){
+  var clave=g==="no_fondo"?function(c){return c.s==="no_presentada"?"NO_PRESENTADA":(c.c||"NO_CONSTA");}:g==="concede"?function(c){return c.e||"NO_CONSTA";}:function(){return g;};
+  var m={};casos.forEach(function(c){var k=clave(c);(m[k]=m[k]||[]).push(c);});
+  return Object.keys(m).map(function(k){
+    var nom,art="";
+    if(g==="no_fondo"){nom=R.etiquetas_causal[k]||k;art=k==="NO_PRESENTADA"?R.articulo_no_presentada:(D.articulos[k]?"art. "+D.articulos[k]:(k==="OTRA"||k==="NO_CONSTA"?"la fracción, en la cita":""));}
+    else if(g==="concede"){nom=R.etiquetas_efectos[k]||k;}
+    else{nom=g==="niega"?"Niega el amparo":"Actos con sentidos distintos";art=g==="mixto"?"se cuentan aparte; no suman a concede":"";}
+    return{clave:k,nom:nom,art:art,casos:m[k].slice().sort(function(a,b){return a.f<b.f?1:a.f>b.f?-1:(a.id<b.id?-1:1);})};
+  }).sort(function(a,b){return b.casos.length-a.casos.length||(a.clave<b.clave?-1:1);});
+}
+
+function pintarRazones(k){
+  var tabs=document.getElementById("pestanas");tabs.textContent="";
+  TABS.forEach(function(t){if(!k.por[t[0]].length&&t[0]!=="no_fondo")return;var b=el("button",t[0]);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",String(S.tab===t[0]));
+    var i=el("i");i.style.background=COLOR[t[0]];b.appendChild(i);b.appendChild(document.createTextNode(t[1]+" "));b.appendChild(el("em",null,String(k.por[t[0]].length)));
+    b.addEventListener("click",function(){S.tab=t[0];S.abierta=null;pintar();});tabs.appendChild(b);});
+  var cont=document.getElementById("razones");cont.textContent="";
+  var casos=k.por[S.tab]||[];if(!casos.length){cont.appendChild(el("p","vacio","No hay resoluciones de este tipo en la selección."));return;}
+  razonesDe(S.tab,casos).forEach(function(r){
+    var caja=el("div","razon"+(S.abierta===r.clave?" abierta":"")),bt=el("button");bt.type="button";bt.setAttribute("aria-expanded",String(S.abierta===r.clave));
+    var izq=el("div");izq.appendChild(el("div","nom",r.nom));if(r.art)izq.appendChild(el("span","art",r.art));bt.appendChild(izq);
+    var med=el("div","medida"),mini=el("div","mini"),f=el("div");f.style.width=(r.casos.length/casos.length*100)+"%";f.style.background=COLOR[S.tab];mini.appendChild(f);med.appendChild(mini);
+    var por=el("div","por",pct(r.casos.length/casos.length));por.appendChild(el("small",null,r.casos.length+(r.casos.length===1?" caso":" casos")));med.appendChild(por);bt.appendChild(med);
+    bt.appendChild(el("span","flecha","⌄"));
+    bt.addEventListener("click",function(){S.abierta=S.abierta===r.clave?null:r.clave;pintar();});
+    caja.appendChild(bt);
+    if(S.abierta===r.clave){var lista=el("div","casos"),mostrados=0;
+      function mas(){r.casos.slice(mostrados,mostrados+8).forEach(function(c){lista.insertBefore(tarjeta(c,S.tab),boton2);});mostrados+=8;if(mostrados>=r.casos.length)boton2.remove();else boton2.textContent="Ver más casos ("+(r.casos.length-mostrados)+")";}
+      var boton2=el("button","mas");boton2.type="button";boton2.addEventListener("click",mas);lista.appendChild(boton2);mas();caja.appendChild(lista);}
+    cont.appendChild(caja);
+  });
+}
+
+function pintar(){
+  Array.prototype.forEach.call(segJ.children,function(b){b.setAttribute("aria-pressed",String(b.dataset.v===S.j));});
+  Array.prototype.forEach.call(segP.children,function(b){b.setAttribute("aria-pressed",String(b.dataset.v===S.p));});
+  busc.setAttribute("aria-checked",String(S.quitar));document.getElementById("ruido").classList.toggle("apagado",!S.quitar);
+  opcionesTema();
+  var con=contar(seleccion(true)),sin=contar(seleccion(false)),k=S.quitar?sin:con,nb=con.n+con.fuera-(sin.n+sin.fuera);
+  document.getElementById("tituloRes").textContent=S.t==="todos"?"Todos los actos":etqTema(S.t);
+  document.getElementById("ambito").textContent=(S.j==="todos"?"Todos los juzgados":D.juzgados[+S.j].corto)+" · "+periodo().nombre.toLowerCase();
+  var fr=document.getElementById("franja");fr.textContent="";
+  if(nb&&con.n&&sin.n){var a=pct(con.no_fondo/con.n),b=pct(sin.no_fondo/sin.n);fr.style.display="";
+    fr.appendChild(el("span","pild",a+" → "+b));
+    fr.appendChild(el("span",null,(S.quitar?"Sin los ":"Con los ")+nb+" amparos buscadores, «no llega al fondo» "+(S.quitar?"pasa de "+a+" a "+b:"sería "+b+" en vez de "+a)+" y la concesión "+(S.quitar?"de "+pct(con.concede/con.n)+" a "+pct(sin.concede/sin.n):"sería "+pct(sin.concede/sin.n)+" en vez de "+pct(con.concede/con.n))+"."));
+  }else fr.style.display="none";
+  cifra("cNoFondo",k.no_fondo,k.n);cifra("cConcede",k.concede,k.n);
+  barraIC(document.getElementById("icNoFondo"),k.no_fondo,k.n,"var(--nofondo)");barraIC(document.getElementById("icConcede"),k.concede,k.n,"var(--concede)");
+  var nEl=document.getElementById("n");nEl.textContent="";nEl.appendChild(document.createTextNode("n = "));nEl.appendChild(el("b",null,String(k.n)));nEl.appendChild(document.createTextNode(" resoluciones"));
+  document.getElementById("cautela").textContent=k.n&&k.n<15?"Pocos casos: los intervalos son amplios, léase con cautela.":"";
+  var barra=document.getElementById("barra"),ley=document.getElementById("leyenda"),desc=[];barra.textContent="";ley.textContent="";
+  ORDEN.forEach(function(g){var x=k[g];
+    if(k.n&&x){var s=el("div",null,x/k.n>=.07?pct(x/k.n):"");s.style.width=(100*x/k.n)+"%";s.style.background=COLOR[g];barra.appendChild(s);}
+    var it=el("span"),i=el("i");i.style.background=COLOR[g];it.appendChild(i);it.appendChild(document.createTextNode(R.etiquetas_grupo[g]+" "));it.appendChild(el("em",null,x+(k.n?" · "+pct(x/k.n):"")));ley.appendChild(it);
+    if(k.n)desc.push(R.etiquetas_grupo[g]+" "+pct(x/k.n));});
+  barra.setAttribute("aria-label",desc.join(", "));
+  var fuera={};k.por.fuera.forEach(function(c){fuera[c.s]=(fuera[c.s]||0)+1;});
+  document.getElementById("fuera").textContent=Object.keys(fuera).length?"No entran en los porcentajes: "+Object.keys(fuera).sort().map(function(s){return fuera[s]+" "+(R.etiquetas_sentido[s]||s).toLowerCase();}).join(" · ")+".":"";
+  if(!k.por[S.tab].length&&S.tab!=="no_fondo")S.tab="no_fondo";
+  pintarRazones(k);
+}
+
+var pie=document.getElementById("pie"),C=D.concordancia;
+var pc=el("p");pc.appendChild(el("strong",null,"Concordancia humano–IA. "));
+pc.appendChild(document.createTextNode(C.comparables?("En "+C.comparables+" de "+C.n+" resoluciones codificadas a ciegas por el autor: sentido "+C.sentido_ok+"/"+C.comparables+" ("+pct(C.sentido_ok/C.comparables)+"), causal "+C.causal_ok+"/"+C.comparables+" ("+pct(C.causal_ok/C.comparables)+")."):("Pendiente: el autor codifica a ciegas "+(C.n||20)+" resoluciones sorteadas (n = "+(C.n||20)+").")));pie.appendChild(pc);
+var pl=el("p");pl.appendChild(el("strong",null,"Libro de códigos: "));pl.appendChild(document.createTextNode(D.libros.join(", ")+(D.libros.length===1&&D.libros[0]===D.libro_actual?" (versión vigente).":" · vigente: "+D.libro_actual+".")));pie.appendChild(pl);
+pie.appendChild(el("p",null,"Intervalos de Wilson al "+Math.round(D.nivel*100)+" %. El mixto se cuenta aparte; competencia, impedimento y acumulación no entran en los porcentajes. Sin cita textual no hay dato."));
+pintar();
+})();
+</script>
+</body>
+</html>
