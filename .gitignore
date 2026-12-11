@@ -3,3 +3,4 @@ datos/*/docs/
 *.bin
 .env
 __pycache__/
+datos/
