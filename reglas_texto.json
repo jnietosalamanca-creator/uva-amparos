@@ -1,0 +1,54 @@
+{
+  "_nota": "Reglas del paso 2. Expresiones regulares de Python (sin distinguir mayúsculas salvo donde se dice). Se aplican al texto ya limpio y con espacios normalizados.",
+
+  "limpieza": {
+    "_nota": "Formato de las versiones públicas del PJF, no materia. 'sellos' se quitan (distinguen mayúsculas); el texto se corta desde el primer 'cortar_desde'.",
+    "sellos": [
+      "(?m)^[A-ZÁÉÍÓÚÜÑ .]+\\n[0-9a-f.]{40,}\\n\\d\\d/\\d\\d/\\d\\d \\d\\d:\\d\\d:\\d\\d\\nPJF - Versión Pública\\n(?:\\d+\\n)?",
+      "(?m)^PJF - Versión Pública\\n(?:\\d+\\n)?"
+    ],
+    "cortar_desde": [
+      "EVIDENCIA CRIPTOGR[ÁA]FICA",
+      "hago constar y certifico que en esta versi[oó]n p[uú]blica"
+    ]
+  },
+
+  "machotes": {
+    "_nota": "Resoluciones que terminan el juicio sin llegar al fondo por un trámite. Solo cuentan en autos (documentos sin 'RESUELVE'). Un desistimiento no ratificado NO es machote: el juicio sigue.",
+    "solo_si_no_hay_resuelve": true,
+    "reglas": [
+      {"codigo": "NO_PRESENTADA", "patron": "se tiene por no presentad[ao] la demanda"},
+      {"codigo": "NO_RATIFICO_DEMANDA", "patron": "(?:no|sin que) (?:haya |hubiera )?(?:ratific[óo]|ratificad[oa]|compareci[óo] a ratificar)(?: [^.]{0,40})? (?:la|su) demanda"}
+    ],
+    "excluir_si_el_pasaje_dice": "desist"
+  },
+
+  "recorte": {
+    "maximo": 11000,
+    "inicio": 1500,
+    "resolutivos": "R\\s?E\\s?S\\s?U\\s?E\\s?L\\s?V\\s?E",
+    "resolutivos_max": 3500,
+    "_nota_sin_resuelve": "Si no hay 'RESUELVE' (autos), los resolutivos son los últimos 'final_sin_resuelve' caracteres del texto limpio.",
+    "final_sin_resuelve": 2500,
+    "ventana": 700,
+    "_nota_frases": "Frases donde se precisa el acto reclamado o se estudia la procedencia; se toma la oración completa (o una ventana alrededor si es muy larga).",
+    "frases": [
+      "precisi[oó]n de(?:l| los)? actos? reclamados?",
+      "fijaci[oó]n de(?:l| los)? actos? reclamados?",
+      "(?:el|los) actos? reclamados? (?:consiste|se hace consistir|lo constituye|son|es)",
+      "reclama(?:n)? (?:de|a) (?:la|las|el|los) autoridad",
+      "certeza de(?:l| los)? actos?",
+      "existencia de(?:l| los)? actos?",
+      "inexistencia de(?:l| los)? actos?",
+      "negaron (?:la existencia|el acto|los actos)",
+      "causal(?:es)? de improcedencia",
+      "improceden",
+      "sobrese(?:e|imiento)",
+      "desech",
+      "art[ií]culos? 6[123]\\b",
+      "procedencia del juicio",
+      "estudio de fondo",
+      "conceptos? de violaci[oó]n"
+    ]
+  }
+}
