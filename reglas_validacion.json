@@ -1,0 +1,24 @@
+{
+  "_nota": "Reglas del paso 4 (validación sin IA). Las listas de códigos y el fundamento de cada causal se leen de prompt.md; aquí va solo lo que el autor dictó para validar.",
+  "desecha_causales_prohibidas": ["INEXISTENCIA", "DESISTIMIENTO", "EDICTOS"],
+  "buscador": {
+    "_nota": "Amparo buscador: se promueve para saber si hay orden, no para discutirla. Un mixto no lo es: tuvo fondo en otro acto.",
+    "temas": ["ORDEN_APREHENSION", "ORDEN_PRESENTACION"],
+    "causal": "INEXISTENCIA",
+    "excepto_sentidos": ["mixto"]
+  },
+  "alertas": [
+    {
+      "texto": "revisar: la ley exceptúa (61-XVIII)",
+      "causal": "DEFINITIVIDAD",
+      "fraccion": "XVIII",
+      "temas": ["ORDEN_APREHENSION", "ORDEN_PRESENTACION", "MEDIDA_CAUTELAR", "VINCULACION"]
+    }
+  ],
+  "posible_lote": {
+    "_nota": "Mismo juzgado, actos casi idénticos (similitud de texto del acto, 0 a 1) y fechas a no más de 'dias' días. Solo se marca; no se borra ni se junta.",
+    "similitud": 0.9,
+    "dias": 30
+  },
+  "ventana_fraccion": 60
+}

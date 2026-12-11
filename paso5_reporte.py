@@ -7,8 +7,8 @@ Lee:
   datos/ia/<juzgado>/salidas/*.jsonl   lo que leyó la IA (paso 3), para cada juzgado que ya tenga salidas
   datos/<juzgado>/texto.jsonl          los machotes resueltos por regla (paso 2)
   datos/<juzgado>/muestra.jsonl        expediente, fecha y liga a la versión pública (paso 1)
-  datos/validacion.jsonl               (opcional) {"id": "<juzgado>/R000", "cita_literal": true|false}; sin él, toda cita
-                                       se marca "por revisar"
+  datos/validacion.jsonl               (opcional, paso 4) por id: "cita_literal" y "buscador"; sin él, toda cita se marca
+                                       "por revisar" y el buscador sale de la regla simple de reglas_reporte.json
   concordancia.csv                     (opcional) la codificación a ciegas del autor; sin ella, la concordancia sale pendiente
   prompt.md                            la tabla de causales (artículo de cada una) y la huella del libro
   reglas_reporte.json                  etiquetas, agrupación de sentidos y regla del buscador
@@ -53,7 +53,8 @@ def ordinal(juzgado):
 
 
 def casos_y_juzgados():
-    validacion = {v["id"]: bool(v.get("cita_literal")) for v in leer(RAIZ / "datos" / "validacion.jsonl")}
+    val = {v["id"]: v for v in leer(RAIZ / "datos" / "validacion.jsonl")}
+    validacion = {k: bool(v.get("cita_literal")) for k, v in val.items()}
     buscador = REGLAS["buscador"]
     juzgados, casos, libros = [], [], Counter()
     for carpeta_ia in sorted((RAIZ / "datos" / "ia").glob("*/salidas")):
@@ -75,7 +76,9 @@ def casos_y_juzgados():
         for s in salidas:  # lectura de la IA
             rid = s["id"].split("/", 1)[1]
             libros[s.get("libro", "")] += 1
-            es_busc = s["tema"] == buscador["tema"] and s["causal"] == buscador["causal"]
+            # la marca de buscador la pone el paso 4; sin validacion.jsonl, la regla simple de reglas_reporte.json
+            es_busc = (val[s["id"]]["buscador"] if s["id"] in val
+                       else s["tema"] == buscador["tema"] and s["causal"] == buscador["causal"])
             casos.append({**base(rid), "id": s["id"], "t": s["tema"], "s": s["sentido"], "c": s["causal"], "e": s["efectos"],
                           "fr": s["fraccion"], "a": s["acto"], "m": s["motivo"], "p": s["pasaje"], "b": es_busc, "r": "ia"})
         for x in textos:  # machotes resueltos por regla

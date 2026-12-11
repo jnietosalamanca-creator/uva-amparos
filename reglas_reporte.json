@@ -3,11 +3,11 @@
   "marca": "UVA",
   "marca_larga": "Unidad de Verificación de Amparos",
   "buscador": {
-    "_nota": "Amparo buscador: orden de aprehensión sobreseída por inexistencia (la autoridad negó el acto). Es ruido: se cuenta aparte y no entra en los porcentajes del juzgado, salvo que se active el interruptor.",
+    "_nota": "La marca la pone el paso 4 (reglas_validacion.json). Esta regla simple solo se usa si no existe datos/validacion.jsonl.",
     "tema": "ORDEN_APREHENSION",
     "causal": "INEXISTENCIA",
     "en_porcentajes": false,
-    "descripcion": "Orden de aprehensión + inexistencia del acto: se promueven para saber si hay orden, no para discutirla."
+    "descripcion": "Orden de aprehensión o de presentación + inexistencia del acto (salvo mixtos): se promueven para saber si hay orden, no para discutirla."
   },
   "_nota_grupos": "Cómo se agrupan los sentidos en la barra. 'fuera' no entra en los porcentajes.",
   "grupos": {
@@ -92,7 +92,7 @@
   "entrada": "Elige tu juzgado y el acto que reclamas. Verás cómo se resolvió, por qué razones, y la frase exacta de cada sentencia que lo sostiene.",
   "materia": "amparo indirecto penal",
   "desde": "22-02-2023",
-  "aviso": "Beta: juzgados leídos con IA bajo un libro de códigos fijado por el autor. Mientras no se coteje cada cita contra la sentencia completa, aparece como «cita por revisar».",
+  "aviso": "Beta: juzgados leídos con IA bajo un libro de códigos fijado por el autor. Cada cita se cotejó, sin IA, contra el texto completo de la sentencia.",
   "_nota_periodos": "Cortes de tiempo del boceto del autor. Fechas en aaaa-mm-dd; 'desde' y 'hasta' incluidos.",
   "periodos": [
     {
