@@ -1,0 +1,5 @@
+.venv/
+datos/*/docs/
+*.bin
+.env
+__pycache__/
